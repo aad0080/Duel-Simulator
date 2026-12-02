@@ -2,84 +2,103 @@
 # include <stdlib.h>
 # include <assert.h>
 # include <ctime>
+# include "duel.h"
 using namespace std;
-
-//prototypes
-bool at_least_two_alive(bool A_alive, bool B_alive, C_alive);
-/* Input: A_alive indicates whether Aaron is alive */
-/* B_alive indicates whether Bob is alive */
-/* C_alive indicates whether Charlie is alive */
-/* Return: true if at least two are alive */
-/* otherwise return false */
-/*
-* Add other function prototypes below
-*/
-
-void test_at_least_two_alive(void);
-/* This is a test driver for at_least_two_alive() */
-/*
-* Add more prototypes for other test drivers below
-*/
 
 int main()
 {
-/*
-* This is the main function
-* ...
-*/
+    srand(time(0));
+    cout.setf(ios::fixed);
+    cout.precision(2);
+
+    cout << "*** Welcome to Xiao Qin's Duel Simulator ***" << endl;
+
+    cout << "Starting unit tests ..." << endl;
+    test_at_least_two_alive();
+    test_Aaron_shoots1();
+    test_Bob_shoots();
+    test_Charlie_shoots();
+    test_Aaron_shoots2();
+
+    cout << "Ready to test strategy 1 (run " << TOTAL_RUNS << " times):" << endl;
+    int aaron1 = run_strategy(false);
+
+    cout << "Ready to test strategy 2 (run " << TOTAL_RUNS << " times):" << endl;
+    int aaron2 = run_strategy(true);
+
+    if (aaron2 > aaron1)
+        cout << "Strategy 2 is better than strategy 1." << endl;
+    else
+        cout << "Strategy 1 is better than strategy 2." << endl;
+
+    return 0;
 }
 
-bool at_least_two_alive(bool A_alive, bool B_alive, C_alive)
-/* Input: A_alive indicates whether Aaron is alive */
-/* B_alive indicates whether Bob is alive */
-/* C_alive indicates whether Charlie is alive */
-/* Return: true if at least two are alive */
-/* otherwise return false */
-void Aaron_shoots1(bool& B_alive, bool& C_alive)
-/* Strategy 1: Use call by reference
-* Input: B_alive indicates whether Bob alive or dead
-* C_alive indicates whether Charlie is alive or dead
-* Return: Change B_alive into false if Bob is killed.
-* Change C_alive into false if Charlie is killed.
-*/
+bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive) {
+    return (a_alive + b_alive + c_alive) >= 2;
+}
 
-void Bob_shoots(bool& A_alive, bool& C_alive)
-/* Call by reference
-* Input: A_alive indicates if Aaron is alive or dead
-* C_alive indicates whether Charlie is alive or dead
-* Return: Change A_alive into false if Aaron is killed.
-* Change C_alive into false if Charlie is killed.
-*/
+bool hit(double accuracy) {
+    return (rand() / (RAND_MAX + 1.0)) < accuracy;
+}
 
-void Charlie_shoots(bool& A_alive, bool& B_alive)
-/* Call by reference
-* Input: A_alive indicates if Aaron is alive or dead
-* B_alive indicates whether Bob is alive or dead
-* Return: Change A_alive into false if Aaron is killed.
-* Change B_alive into false if Bob is killed.
-*/
+void Aaron_shoots1(bool& B_alive, bool& C_alive) {
+    if (C_alive) {
+        if (hit(AARON_ACCURACY)) C_alive = false;
+    } else if (B_alive) {
+        if (hit(AARON_ACCURACY)) B_alive = false;
+    }
+}
 
-void Aaron_shoots2(bool& B_alive, bool& C_alive)
-/* Strategy 2: Use call by reference
-* Input: B_alive indicates whether Bob alive or dead
-* C_alive indicates whether Charlie is alive or dead
-* Return: Change B_alive into false if Bob is killed.
-* Change C_alive into false if Charlie is killed.
-*/
+void Bob_shoots(bool& A_alive, bool& C_alive) {
+    if (C_alive) {
+        if (hit(BOB_ACCURACY)) C_alive = false;
+    } else if (A_alive) {
+        if (hit(BOB_ACCURACY)) A_alive = false;
+    }
+}
 
-void test_at_least_two_alive(void) {
-    cout << "Unit Testing 1: Function – at_least_two_alive()\n";
+void Charlie_shoots(bool& A_alive, bool& B_alive) {
+    if (B_alive) {
+        if (hit(CHARLIE_ACCURACY)) B_alive = false;
+    } else if (A_alive) {
+        if (hit(CHARLIE_ACCURACY)) A_alive = false;
+    }
+}
 
-    cout << "Case 1: Aaron alive, Bob alive, Charlie alive\n";
-    assert(true == at_least_two_alive(true, true, true));
-    cout << "Case passed ...\n";
+void Aaron_shoots2(bool& B_alive, bool& C_alive) {
+    if (B_alive && C_alive) {
+        return;                         // intentionally miss
+    }
+    Aaron_shoots1(B_alive, C_alive);    // only one target left: shoot it
+}
 
-    cout << "Case 2: Aaron dead, Bob alive, Charlie alive\n";
-    assert(true == at_least_two_alive(false, true, true));
-    cout << "Case passed ...\n";
+char duel(bool strategy2) {
+    bool A = true, B = true, C = true;
+    bool aaronFirstTurn = true;
 
-    cout << "Case 3: Aaron alive, Bob dead, Charlie alive\n";
-    assert(true == at_least_two_alive(true, false, true));
-    cout << "Case passed ...\n";
+    while (at_least_two_alive(A, B, C)) {
+        if (A) {
+            if (aaronFirstTurn && strategy2) Aaron_shoots2(B, C);
+            else                             Aaron_shoots1(B, C);
+            aaronFirstTurn = false;
+        }
+        if (B && at_least_two_alive(A, B, C)) Bob_shoots(A, C);
+        if (C && at_least_two_alive(A, B, C)) Charlie_shoots(A, B);
+    }
+    return A ? 'A' : (B ? 'B' : 'C');
+}
 
-    /* add test cases 4-6 below */
+int run_strategy(bool strategy2) {
+    int wins[3] = {0, 0, 0};
+    for (int i = 0; i < TOTAL_RUNS; i++)
+        wins[duel(strategy2) - 'A']++;
+
+    cout << "Aaron won " << wins[0] << "/" << TOTAL_RUNS
+         << " duels or " << 100.0 * wins[0] / TOTAL_RUNS << "%" << endl;
+    cout << "Bob won " << wins[1] << "/" << TOTAL_RUNS
+         << " duels or " << 100.0 * wins[1] / TOTAL_RUNS << "%" << endl;
+    cout << "Charlie won " << wins[2] << "/" << TOTAL_RUNS
+         << " duels or " << 100.0 * wins[2] / TOTAL_RUNS << "%" << endl;
+    return wins[0];
+}

@@ -1,5 +1,5 @@
-duel: duel.cpp
-	g++ -o duel duel.cpp
+a.out: duel.cpp tests.cpp duel.h
+	g++ duel.cpp tests.cpp
 
-clean:
-	rm -f duel
+clear:
+	rm -f a.out *.o *.gch
