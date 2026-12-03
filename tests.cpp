@@ -39,6 +39,7 @@ void test_at_least_two_alive(void) {
     cout << "Case passed ...\n" << endl;
 }
 
+// Unit Testing 2
 void test_Aaron_shoots1(void) {
     cout << "\nUnit Testing 2: Function Aaron_shoots1()" << endl;
 
