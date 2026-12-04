@@ -1,8 +1,8 @@
-# include <iostream>
-# include <stdlib.h>
-# include <assert.h>
-# include <ctime>
-# include "duel.h"
+#include <iostream>
+#include <stdlib.h>
+#include <assert.h>
+#include <ctime>
+#include "duel.h"
 using namespace std;
 
 int main()

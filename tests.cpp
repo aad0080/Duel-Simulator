@@ -1,6 +1,6 @@
-# include <iostream>
-# include <assert.h>
-# include "duel.h"
+#include <iostream>
+#include <assert.h>
+#include "duel.h"
 using namespace std;
 
 void test_at_least_two_alive(void) {
