@@ -11,7 +11,7 @@ int main()
     cout.setf(ios::fixed);
     cout.precision(2);
 
-    cout << "*** Welcome to Xiao Qin's Duel Simulator *** \n" << endl;
+    cout << "*** Welcome to Group 22's Duel Simulator *** \n" << endl;
 
     cout << "Starting unit tests ... \n" << endl;
     test_at_least_two_alive();
@@ -20,7 +20,7 @@ int main()
     test_Charlie_shoots();
     test_Aaron_shoots2();
 
-    cout << "Ready to test strategy 1 (run " << TOTAL_RUNS << " times):" << endl;
+    cout << "\nReady to test strategy 1 (run " << TOTAL_RUNS << " times):" << endl;
     int aaron1 = run_strategy(false);
 
     cout << "\nReady to test strategy 2 (run " << TOTAL_RUNS << " times):" << endl;
