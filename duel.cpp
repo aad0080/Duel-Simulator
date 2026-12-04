@@ -11,9 +11,9 @@ int main()
     cout.setf(ios::fixed);
     cout.precision(2);
 
-    cout << "*** Welcome to Xiao Qin's Duel Simulator ***" << endl;
+    cout << "*** Welcome to Xiao Qin's Duel Simulator *** \n" << endl;
 
-    cout << "Starting unit tests ..." << endl;
+    cout << "Starting unit tests ... \n" << endl;
     test_at_least_two_alive();
     test_Aaron_shoots1();
     test_Bob_shoots();
@@ -23,13 +23,13 @@ int main()
     cout << "Ready to test strategy 1 (run " << TOTAL_RUNS << " times):" << endl;
     int aaron1 = run_strategy(false);
 
-    cout << "Ready to test strategy 2 (run " << TOTAL_RUNS << " times):" << endl;
+    cout << "\nReady to test strategy 2 (run " << TOTAL_RUNS << " times):" << endl;
     int aaron2 = run_strategy(true);
 
     if (aaron2 > aaron1)
-        cout << "Strategy 2 is better than strategy 1." << endl;
+        cout << "\nStrategy 2 is better than strategy 1." << endl;
     else
-        cout << "Strategy 1 is better than strategy 2." << endl;
+        cout << "\nStrategy 1 is better than strategy 2." << endl;
 
     return 0;
 }

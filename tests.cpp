@@ -41,7 +41,7 @@ void test_at_least_two_alive(void) {
 
 // Unit Testing 2
 void test_Aaron_shoots1(void) {
-    cout << "\nUnit Testing 2: Function Aaron_shoots1()" << endl;
+    cout << "\nUnit Testing 2: Function - Aaron_shoots1()" << endl;
 
     cout << "Case 1: Bob alive, Charlie alive" << endl;
     cout << "Aaron is shooting at Charlie" << endl;
@@ -59,7 +59,7 @@ void test_Aaron_shoots1(void) {
     assert(B == true);
     assert(C == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 2: Bob dead, Charlie alive" << endl;
@@ -78,7 +78,7 @@ void test_Aaron_shoots1(void) {
     assert(B == false);
     assert(C == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 3: Bob alive, Charlie dead" << endl;
@@ -97,13 +97,13 @@ void test_Aaron_shoots1(void) {
     assert(C == false);
     assert(B == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 }
 
 
 // Unit Testing 3
 void test_Bob_shoots(void) {
-    cout << "\nUnit Testing 3: Function Bob_shoots()" << endl;
+    cout << "\nUnit Testing 3: Function - Bob_shoots()" << endl;
 
     cout << "Case 1: Aaron alive, Charlie alive" << endl;
     cout << "Bob is shooting at Charlie" << endl;
@@ -121,7 +121,7 @@ void test_Bob_shoots(void) {
     assert(A == true);
     assert(C == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 2: Aaron dead, Charlie alive" << endl;
@@ -140,7 +140,7 @@ void test_Bob_shoots(void) {
     assert(A == false);
     assert(C == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 3: Aaron alive, Charlie dead" << endl;
@@ -159,13 +159,13 @@ void test_Bob_shoots(void) {
     assert(C == false);
     assert(A == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 }
 
 
 // Unit Testing 4
 void test_Charlie_shoots(void) {
-    cout << "\nUnit Testing 4: Function Charlie_shoots()" << endl;
+    cout << "\nUnit Testing 4: Function - Charlie_shoots()" << endl;
 
     cout << "Case 1: Aaron alive, Bob alive" << endl;
     cout << "Charlie is shooting at Bob" << endl;
@@ -179,7 +179,7 @@ void test_Charlie_shoots(void) {
     assert(B == false);
 
     cout << "Bob is dead." << endl;
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 2: Aaron dead, Bob alive" << endl;
@@ -194,7 +194,7 @@ void test_Charlie_shoots(void) {
     assert(B == false);
 
     cout << "Bob is dead." << endl;
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 3: Aaron alive, Bob dead" << endl;
@@ -209,13 +209,13 @@ void test_Charlie_shoots(void) {
     assert(B == false);
 
     cout << "Aaron is dead." << endl;
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 }
 
 
 // Unit Testing 5
 void test_Aaron_shoots2(void) {
-    cout << "\nUnit Testing 5: Function Aaron_shoots2()" << endl;
+    cout << "\nUnit Testing 5: Function - Aaron_shoots2()" << endl;
 
     cout << "Case 1: Bob alive, Charlie alive" << endl;
     cout << "Aaron intentionally misses his first shot" << endl;
@@ -229,7 +229,7 @@ void test_Aaron_shoots2(void) {
     assert(C == true);
 
     cout << "Both Bob and Charlie are alive." << endl;
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 2: Bob dead, Charlie alive" << endl;
@@ -248,7 +248,7 @@ void test_Aaron_shoots2(void) {
     assert(B == false);
     assert(C == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 
 
     cout << "Case 3: Bob alive, Charlie dead" << endl;
@@ -267,5 +267,5 @@ void test_Aaron_shoots2(void) {
     assert(C == false);
     assert(B == !expected);
 
-    cout << "Case passed ..." << endl;
+    cout << "Case passed ... \n" << endl;
 }
